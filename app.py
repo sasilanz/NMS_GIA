@@ -61,6 +61,9 @@ def hotg_vorbereiten():
         for spalte in ('lebensform TEXT', 'wealth INTEGER', 'konflikt INTEGER'):
             if spalte.split()[0] not in spalten:
                 con.execute(f'ALTER TABLE system ADD COLUMN {spalte}')
+        # Portal-Glyphen pro Eintrag nachrüsten
+        if 'glyphen' not in {r[1] for r in con.execute('PRAGMA table_info(eintrag)')}:
+            con.execute('ALTER TABLE eintrag ADD COLUMN glyphen TEXT')
         con.commit()
     finally:
         con.close()
@@ -235,6 +238,11 @@ def pruefe_eintrag(feld, wert):
         return pflicht_text(wert, 'Name')
     if feld in ('planet', 'notiz'):
         return text_oder_none(wert)
+    if feld == 'glyphen':
+        g = re.sub(r'[\s-]', '', str(wert or '')).upper()
+        if g and not re.fullmatch(r'[0-9A-F]{12}', g):
+            raise Eingabefehler(_('Glyphen: genau 12 Hex-Zeichen (0-9, A-F).'))
+        return g or None
     if feld == 'typ':
         if wert not in EINTRAG_TYPEN:
             raise Eingabefehler(_('Unbekannter Eintragstyp.'))

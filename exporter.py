@@ -72,9 +72,9 @@ def erstelle_export(db_pfad=DB, basis=EXPORT_DIR):
                            FROM system s JOIN galaxy ga ON ga.nr = s.galaxy_nr
                            ORDER BY ga.nr, s.name COLLATE NOCASE""")])
         _csv_schreiben(os.path.join(ordner, 'eintraege.csv'),
-                       ['Galaxie Nr', 'Galaxie', 'System', 'Typ', 'Name', 'Planet', 'Allianz', 'Notiz'],
+                       ['Galaxie Nr', 'Galaxie', 'System', 'Typ', 'Name', 'Planet', 'Glyphen', 'Allianz', 'Notiz'],
                        [tuple(r) for r in src.execute("""
-                           SELECT ga.nr, ga.name, s.name, e.typ, e.name, e.planet, a.name, e.notiz
+                           SELECT ga.nr, ga.name, s.name, e.typ, e.name, e.planet, e.glyphen, a.name, e.notiz
                            FROM eintrag e
                            JOIN system s ON s.id = e.system_id
                            JOIN galaxy ga ON ga.nr = s.galaxy_nr

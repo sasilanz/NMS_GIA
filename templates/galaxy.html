@@ -68,6 +68,8 @@
   .eintrag .notiz { grid-column: 2 / 5; min-height: 0; height: 44px; }
   .eintrag .abzeichen { grid-column: 1; font-size: 13px; color: var(--muted); align-self: center; }
   .eintrag .loeschen { grid-row: 1; grid-column: 5; }
+  .eintrag .glyphen { grid-column: 1; font-family: ui-monospace, Menlo, monospace; letter-spacing: .5px; text-transform: uppercase; }
+  .eintrag .wikizeile { grid-column: 5; white-space: nowrap; }
   .eintraege .zeile-knoepfe { display: flex; gap: 8px; }
   .treffer { outline: 3px solid #ffd54a; box-shadow: 0 0 0 7px #ffd54a44; }
   .alwrap { display: flex; flex-direction: column; gap: 4px; }
@@ -215,6 +217,10 @@ function eintragHtml(e) {
     <div class="alwrap"><select data-ef="allianz_id">${allianzOptionen(e.allianz_id)}</select>${al ? `<a class="allink" href="/allianz/${al.id}">${esc(_('Allianz öffnen →'))}</a>` : ''}</div>
     <button class="knopf klein gefahr loeschen" data-aktion="eintrag-loeschen" title="${esc(_('Eintrag löschen'))}">✕</button>
     <textarea class="notiz" data-ef="notiz" placeholder="${esc(_('Woran erkenne ich den Ort?'))}">${esc(e.notiz)}</textarea>
+    ${(e.typ === 'Portal' || e.typ === 'Raumstation')
+      ? `<input class="glyphen" data-ef="glyphen" value="${esc(e.glyphen)}" maxlength="20" placeholder="${esc(_('Portal-Glyphen'))}" title="${esc(_('Portal-Glyphen (12 Hex-Zeichen)'))}">` : ''}
+    ${e.typ === 'Raumstation'
+      ? `<button class="knopf klein wikizeile" data-aktion="wiki-zeile" title="${esc(_('Zeile für die Fandom-Tabelle kopieren'))}">${esc(_('Wiki-Zeile'))}</button>` : ''}
   </div>`;
 }
 function systemHtml(s) {
@@ -269,6 +275,20 @@ $('baum').addEventListener('click', async ev => {
   const knopf = ev.target.closest('[data-aktion]'); if (!knopf) return;
   const sysEl = knopf.closest('.system'), sid = +sysEl.dataset.sid, s = finde.system(sid);
   const aktion = knopf.dataset.aktion;
+  if (aktion === 'wiki-zeile') {
+    const [s2, e] = finde.eintrag(+knopf.closest('.eintrag').dataset.eid);
+    if (!e.glyphen) { zeigeStatus('⚠ ' + _('Bitte zuerst die Portal-Glyphen eintragen.'), 'fehler'); return; }
+    let user = ''; try { user = localStorage.getItem('wikiUser') || ''; } catch (_x) {}
+    if (!user) {
+      user = (prompt(_('Dein Fandom-Benutzername (für „Discovered by“):')) || '').trim();
+      if (!user) return;
+      try { localStorage.setItem('wikiUser', user); } catch (_x) {}
+    }
+    const zeile = `|-\n| <nowiki>${s2.name}</nowiki> || [[${galaxy.name}]] (${NR}) || <nowiki>${user}</nowiki> || ${'{' + '{Gl|' + e.glyphen + '}' + '}'}`;
+    try { await navigator.clipboard.writeText(zeile); zeigeStatus('✓ ' + _('Wiki-Zeile kopiert.'), 'ok'); }
+    catch (_x) { prompt(_('Zum Kopieren Strg+C drücken:'), zeile); }
+    return;
+  }
   if (aktion === 'eintrag-neu') {
     const typ = knopf.dataset.typ;
     const kz = galaxy.kuerzel ? galaxy.kuerzel + ' ' : '';

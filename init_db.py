@@ -43,6 +43,7 @@ CREATE TABLE eintrag (
     typ TEXT NOT NULL CHECK (typ IN ('Basis','Mini-Basis','Raumstation','Portal','Sonstiges')),
     name TEXT NOT NULL,
     planet TEXT,
+    glyphen TEXT,
     allianz_id INTEGER REFERENCES allianz(id) ON DELETE SET NULL,
     notiz TEXT
 );

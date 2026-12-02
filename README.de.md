@@ -188,6 +188,7 @@ Alles, was du änderst, wird **sofort gespeichert**, sobald du das Feld verläss
 - „+ Basis / Eintrag“ legt einen Eintrag vom Typ Basis an, den Typ kannst du danach ändern.
 - „+ Raumstation (Name deiner Allianz)“ legt gleich eine Raumstation deiner eigenen Allianz an.
 - Felder: Typ, Name (Schema Kürzel + Typ + Merkmal, z. B. `EZD Basis Insel`, wie im Teleporter), Planet (nur Text), Allianz, Notiz. **Bei Typ „Raumstation“ gibt es kein Planetenfeld**, weil eine Station keinen Planeten hat. Ein früher eingetragener Planet bleibt in der Datenbank erhalten und erscheint wieder, wenn der Typ zurückgestellt wird.
+- **Portal-Glyphen:** Portale und Raumstationen haben ein Glyphenfeld (12 Hex-Zeichen, Leerzeichen und Bindestriche werden entfernt, Kleinbuchstaben automatisch groß). Bei einer Raumstation kopiert der Knopf **„Wiki-Zeile“** eine fertige Tabellenzeile für die Fandom-HotG-Seite (beim ersten Mal wird dein Fandom-Benutzername gefragt und im Browser gemerkt).
 - **Allianz:** „keine (persönlich)“ für eigene Basen, sonst die Allianz auswählen. ★ markiert deine eigene Allianz. Einträge mit Allianz haben links einen farbigen Streifen (gelb = eigene Allianz, rosa = andere).
 - „✕“ rechts löscht den Eintrag (mit Rückfrage).
 
