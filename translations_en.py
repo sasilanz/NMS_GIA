@@ -115,6 +115,7 @@ EN = {
     'Wiki-Zeile kopiert.': 'Wiki row copied.',
     'Dein Fandom-Benutzername (für „Discovered by“):': 'Your Fandom username (for "Discovered by"):',
     'Zum Kopieren Strg+C drücken:': 'Press Ctrl+C to copy:',
+    'Nur lesend: Änderungen sind nur am Rechner selbst möglich.': 'Read-only: changes are only possible on the computer itself.',
     'Planet': 'Planet',
     'Portal': 'Portal',
     'Portal-Adresse in der jeweiligen Galaxie benutzen.': 'Use each portal address in its own galaxy.',

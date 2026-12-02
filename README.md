@@ -58,6 +58,7 @@ Open http://127.0.0.1:5050. Stop with Ctrl+C. The database `nms.db` is created i
 | `NMS_DB` | `nms.db` | path of the database file |
 | `NMS_EXPORT_DIR` | `export` | folder for backups |
 | `NMS_HOST` | `127.0.0.1` | address the server listens on (`0.0.0.0` inside the Docker image; from outside it is only reachable through the port mapping in `docker-compose.yml`) |
+| `NMS_LOCAL_WRITE_ONLY` | unset | `1` = changes are accepted only from this computer (`127.0.0.1`); other devices on the network can only view. Meant for `NMS_HOST=0.0.0.0` (e.g. looking at the app on a phone in your home Wi-Fi). Do not use with Docker. `start.command` sets both on macOS. There is no login, so only do this in a network you trust. |
 | `NMS_PORT` | `5050` | port |
 
 ### Start over / reset the database

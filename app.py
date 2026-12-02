@@ -20,6 +20,9 @@ from exporter import EXPORT_DIR, erstelle_export, liste_exporte
 DB = os.environ.get('NMS_DB', 'nms.db')
 HOST = os.environ.get('NMS_HOST', '127.0.0.1')
 PORT = int(os.environ.get('NMS_PORT', '5050'))
+# NMS_LOCAL_WRITE_ONLY=1: Änderungen nur von diesem Rechner (127.0.0.1), andere Geräte im Netz dürfen nur ansehen.
+# Gedacht für NMS_HOST=0.0.0.0 (z. B. Handy im WLAN). Nicht für Docker, dort kommen alle Anfragen vom Docker-Netz.
+LOCAL_WRITE_ONLY = os.environ.get('NMS_LOCAL_WRITE_ONLY') == '1'
 
 # Alle Farben der Oberfläche an EINER Stelle (werden als CSS-Variablen in die Seite geschrieben).
 FARBEN = {
@@ -165,6 +168,13 @@ class Eingabefehler(Exception):
 @app.errorhandler(Eingabefehler)
 def eingabefehler(e):
     return jsonify(fehler=str(e)), 400
+
+
+@app.before_request
+def nur_lokal_aendern():
+    if LOCAL_WRITE_ONLY and request.method not in ('GET', 'HEAD', 'OPTIONS') \
+            and request.remote_addr not in ('127.0.0.1', '::1'):
+        return jsonify(fehler=_('Nur lesend: Änderungen sind nur am Rechner selbst möglich.')), 403
 
 
 def text_oder_none(wert):
