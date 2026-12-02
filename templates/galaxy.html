@@ -219,7 +219,7 @@ function eintragHtml(e) {
     <textarea class="notiz" data-ef="notiz" placeholder="${esc(_('Woran erkenne ich den Ort?'))}">${esc(e.notiz)}</textarea>
     ${(e.typ === 'Portal' || e.typ === 'Raumstation')
       ? `<input class="glyphen" data-ef="glyphen" value="${esc(e.glyphen)}" maxlength="20" placeholder="${esc(_('Portal-Glyphen'))}" title="${esc(_('Portal-Glyphen (12 Hex-Zeichen)'))}">` : ''}
-    ${e.typ === 'Raumstation'
+    ${(e.typ === 'Raumstation' && al && al.eigene)
       ? `<button class="knopf klein wikizeile" data-aktion="wiki-zeile" title="${esc(_('Zeile für die Fandom-Tabelle kopieren'))}">${esc(_('Wiki-Zeile'))}</button>` : ''}
   </div>`;
 }
