@@ -58,6 +58,23 @@
   .neu-knopf { cursor: pointer; font: inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
                background: var(--panel); color: var(--text); }
   .neu-knopf:hover { border-color: var(--text); }
+  /* Handy / schmale Fenster: Kopfzeile scrollt mit weg, kompakter, Kacheln zweispaltig */
+  @media (max-width: 700px) {
+    header { position: static; padding: 10px 12px 8px; }
+    .zeile1 { gap: 8px; }
+    h1 { font-size: 19px; }
+    #suche { order: 5; flex: 1 1 100%; min-width: 0; max-width: none; font-size: 18px; padding: 10px 12px; }
+    .groesse { display: none; }
+    #info { white-space: normal; }
+    #ergebnis { font-size: 18px; margin: 4px 0 0; min-height: 0; }
+    #global { margin-top: 0 !important; }
+    .filter { margin-top: 6px; }
+    .neu-knopf { padding: 6px 12px; font-size: 15px; }
+    .filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .filter .gruppe { flex: none; }
+    #raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px 12px 40px; }
+    .kachel { font-size: 14px; min-height: 96px; border-width: 3px; }
+  }
   .versteckt { display: none; }
   #leer { padding: 40px 20px; color: var(--muted); display: none; }
 </style>
