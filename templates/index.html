@@ -43,7 +43,6 @@
   .kachel.besucht { border-color: var(--besucht); box-shadow: 0 0 0 3px var(--besucht), inset 0 0 0 2px #fff6; }
   .kachel .nr { font-weight: 400; font-size: 0.95em; line-height: 1.1; opacity: .7; margin-bottom: 0.5em; }
   .kachel .name { font-size: 1.2em; line-height: 1.2; margin-top: 0.2em; word-break: break-word; }
-  .kachel .kz { font-size: 0.9em; opacity: .7; margin-top: 0.2em; }
   .kachel .hotg { position: absolute; left: 0.6em; bottom: 0.5em; font-size: 0.8em; font-weight: 700;
                   background: #14151ad0; color: #ffd54a; border-radius: 999px; padding: 1px 8px; }
   .kachel .zaehler { position: absolute; right: 0.6em; bottom: 0.5em; font-size: 0.9em; font-weight: 700;
@@ -128,9 +127,8 @@
          data-nr="{{ g.nr }}" data-name="{{ g.name|lower }}" data-kz="{{ (g.kuerzel or '')|lower }}"
          data-typ="{{ g.klasse }}" data-eintraege="{{ g.eintraege }}" data-hotg="{{ 1 if g.hotg else 0 }}" data-al=",{{ g.allianzen }},">
       <button class="haken" type="button" title="{{ _('Besucht umschalten') }}">✓</button>
-      <div class="nr">{{ g.nr }}</div>
+      <div class="nr">{{ g.nr }}{% if g.kuerzel %} · {{ g.kuerzel }}{% endif %}</div>
       <div class="name">{{ g.name }}</div>
-      {% if g.kuerzel %}<div class="kz">{{ g.kuerzel }}</div>{% endif %}
       {% if g.hotg %}<span class="hotg" title="{{ _('Hier gibt es einen HotG-Hub') }}">HotG</span>{% endif %}
       {% if g.eintraege %}<span class="zaehler" title="{{ _('Einträge (Basen, Stationen …)') }}">⌂ {{ g.eintraege }}</span>{% endif %}
     </div>
