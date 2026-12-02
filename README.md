@@ -101,7 +101,9 @@ Click a tile. Everything is saved as soon as you leave a field ("✓ saved" appe
 
 The page "HotG hubs" lists **all hubs of the Hitchhikers of the Galaxy community from the NMS wiki**, including galaxies you have not visited: galaxy, visited status, hub system, portal glyphs (hex, with a copy button), discoverer and your own entries. Filter by all / not visited / visited, or search by number, galaxy, system or discoverer. Galaxy 69 is a secret system without glyphs; the access note from the wiki is shown instead.
 
-**"Update from Fandom"** fetches the current list from the wiki (section "All HotG galactic hubs discovered so far") and replaces the local list, then tells you what is new, changed or removed. From a terminal: `.venv/bin/python hotg_import.py`. The data is kept in the table `hotg_hub` and as a copy in `hotg_hubs.csv`; hubs for galaxies that do not exist in your database are skipped.
+**"Update from Fandom"** fetches the current list from the wiki (section "All HotG galactic hubs discovered so far") and replaces the local list, then tells you what is new, changed or removed. From a terminal: `.venv/bin/python hotg_import.py`.
+
+**Contributing your own hubs to the wiki:** enter the portal glyphs on your space station (galaxy page), click **Wiki row** and paste the copied line into the table in the wiki's source editor, in galaxy-number order. You need your own Fandom account; the app never talks to the wiki except for reading. The data is kept in the table `hotg_hub` and as a copy in `hotg_hubs.csv`; hubs for galaxies that do not exist in your database are skipped.
 
 ### Search
 
@@ -127,7 +129,7 @@ Five SQLite tables. Hierarchy **galaxy → system → entry**; planets are just 
 
 - `galaxy`: `nr` (primary key), `name`, `kuerzel` (abbreviation), `typ` (Lush/Normal/Harsh/Empty), `besucht` (0/1), `bewertung` (1–5), `notiz`
 - `system`: `id`, `galaxy_nr` → galaxy, `name`, `lebensform` (Gek, Vy'keen, Korvax), `wealth` (1–3), `konflikt` (1–3), `notiz`
-- `eintrag` (entry): `id`, `system_id` → system, `typ` (Basis, Mini-Basis, Raumstation, Portal, Sonstiges; stored in German and shown translated), `name`, `planet`, `allianz_id` → allianz (empty = personal), `notiz`
+- `eintrag` (entry): `id`, `system_id` → system, `typ` (Basis, Mini-Basis, Raumstation, Portal, Sonstiges; stored in German and shown translated), `name`, `planet`, `glyphen` (portal glyphs, 12 hex characters, for portals and stations), `allianz_id` → allianz (empty = personal), `notiz`
 - `allianz`: `id`, `name`, `eigene` (1 = your own alliance, exactly one), `notiz`
 - `hotg_hub`: `galaxy_nr` (key, → galaxy), `system`, `entdeckt_von`, `glyphen` (hex), `zugang` (access note for secret systems). Reference data from the wiki.
 
