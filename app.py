@@ -682,7 +682,8 @@ EXPORT_DATEIEN = {'nms.db', 'nms.json', 'galaxien.csv', 'systeme.csv', 'eintraeg
 
 @app.route('/glyphen')
 def glyphen_seite():
-    return render_template('glyphen.html', farben=FARBEN)
+    symbole = all(os.path.exists(os.path.join(app.static_folder, 'glyphs', c + '.png')) for c in '0123456789ABCDEF')
+    return render_template('glyphen.html', farben=FARBEN, symbole=symbole)
 
 
 @app.route('/export')

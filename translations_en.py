@@ -119,7 +119,7 @@ EN = {
     'Glyphen-Übersetzer': 'Glyph translator',
     'Glyphen': 'Glyphs',
     'Portal-Symbole in Hex-Code umwandeln': 'Convert portal symbols to hex code',
-    'Tippe die Symbole der Reihe nach an, so wie sie im Spiel stehen, oder gib einen Code ein. Unten siehst du die Symbolnamen zur Kontrolle gegen das Spiel.': 'Tap the symbols in order, as they appear in the game, or type a code. Below you see the symbol names to check against the game.',
+    'Tippe die Symbole der Reihe nach an, so wie sie im Spiel stehen, oder gib einen Code ein.': 'Tap the symbols in order, as they appear in the game, or type a code.',
     'Letztes löschen': 'Delete last',
     'Leeren': 'Clear',
     'Code kopieren': 'Copy code',
