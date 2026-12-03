@@ -106,7 +106,7 @@ The page "HotG hubs" lists **all hubs of the Hitchhikers of the Galaxy community
 
 **Contributing your own hubs to the wiki:** enter the portal glyphs on your space station (galaxy page), click **Wiki row** and paste the copied line into the table in the wiki's source editor, in galaxy-number order. You need your own Fandom account; the app never talks to the wiki except for reading. The data is kept in the table `hotg_hub` and as a copy in `hotg_hubs.csv`; hubs for galaxies that do not exist in your database are skipped.
 
-**Glyph translator** (`/glyphen`, button "Glyphs" on the start page): tap the portal symbols in the order shown in the game and the page builds the 12-character hex code for you (copy button included). The symbol artwork belongs to the game and is not part of this repository, so the buttons show names and hex characters at first. To get the real symbols, cut them out of your own screenshots once: `python3 make_glyph_icons.py strip1.png=<code> strip2.png=<code> ...` (screenshots of glyph strips with their known 12-character code; together the codes must contain all 16 characters; needs `pip install pillow`). The images land in `static/glyphs/`, which is ignored by git.
+**Glyph translator** (`/glyphen`, button "Glyphs" on the start page): tap the portal symbols in the order shown in the game and the page builds the 12-character hex code for you (copy button included). The 16 symbol images are in `static/glyphs/`. They are No Man's Sky artwork (© Hello Games), used here as a non-commercial fan tool and not covered by the MIT license (see `static/glyphs/NOTICE.md`). Without them the buttons would show names and hex characters; you can also recreate the images from your own screenshots with `python3 make_glyph_icons.py strip1.png=<code> strip2.png=<code> ...` (glyph strips with their known 12-character code, together containing all 16 characters; needs `pip install pillow`).
 
 ### Search
 
@@ -175,4 +175,4 @@ The UI is bilingual. The German texts in the source are the keys: templates and 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code. The portal glyph images in `static/glyphs/` are No Man's Sky artwork (© Hello Games) and are not covered by it, see [static/glyphs/NOTICE.md](static/glyphs/NOTICE.md).

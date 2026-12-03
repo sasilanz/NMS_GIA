@@ -75,7 +75,7 @@ Wer bisher eine Tabelle in Numbers geführt hat: `export_numbers.py` exportiert 
 - Galaxienliste (`galaxien_quelle_a.csv`): Nummern und Namen der 256 Galaxien. Einzelne Schreibweisen können abweichen, Namen lassen sich in der App korrigieren.
 - HotG-Hubs: aus dem [NMS-Fandom-Wiki](https://nomanssky.fandom.com/wiki/Hitchhikers_of_the_Galaxy) (Text dort unter [CC BY-SA](https://www.fandom.com/licensing)). Die mitgelieferte `hotg_hubs.csv` ist ein Stand zum Start, auf der Seite „HotG-Hubs“ holt „↻ Von Fandom aktualisieren“ den aktuellen Stand.
 - *No Man's Sky* ist eine Marke von Hello Games. Das Projekt ist inoffiziell.
-- Lizenz: [MIT](LICENSE).
+- Lizenz: [MIT](LICENSE) für den Code. Die Portal-Glyphen-Bilder in `static/glyphs/` sind Spielgrafik von No Man's Sky (© Hello Games) und davon ausgenommen, siehe [static/glyphs/NOTICE.md](static/glyphs/NOTICE.md).
 
 ## Server starten und stoppen (macOS, Variante B)
 
@@ -222,7 +222,7 @@ Die Seite `/hotg` (Knopf „🚀 HotG-Hubs“) listet **alle Hubs der Community 
 - **Filter:** alle / nicht besucht / besucht, dazu eine Suche über Nummer, Galaxie, System und Entdecker. Der Filter wird im Browser gemerkt.
 - **↻ Von Fandom aktualisieren:** holt die Liste jetzt frisch aus dem Wiki (Abschnitt „All HotG galactic hubs discovered so far“) und ersetzt die lokale Liste. Danach steht da, was neu, geändert oder entfernt ist. Der Abruf läuft über die MediaWiki-API, weil die normale Wiki-Seite für Skripte gesperrt ist. Der Besitzer der Community (Ronnie) lädt neue Galaxien dort selbst hoch, dein Stand erscheint also erst nach seinem Upload.
 - Im Terminal: `.venv/bin/python hotg_import.py`.
-- **Glyphen-Übersetzer** (`/glyphen`, Knopf „Glyphen“ auf der Startseite): Tippe die Portal-Symbole in der Reihenfolge an, wie sie im Spiel stehen, und die Seite baut den 12-stelligen Hex-Code (mit Kopierknopf). Die Symbolgrafiken gehören dem Spiel und sind nicht Teil des Repos, deshalb zeigen die Tasten zunächst Namen und Hex-Zeichen. Für die echten Symbole schneidest du sie einmal aus eigenen Screenshots aus: `python3 make_glyph_icons.py streifen1.png=<Code> streifen2.png=<Code> ...` (Screenshots von Glyphenstreifen mit bekanntem 12-stelligen Code; zusammen müssen alle 16 Zeichen vorkommen; braucht `pip install pillow`). Die Bilder landen in `static/glyphs/`, das von Git ignoriert wird.
+- **Glyphen-Übersetzer** (`/glyphen`, Knopf „Glyphen“ auf der Startseite): Tippe die Portal-Symbole in der Reihenfolge an, wie sie im Spiel stehen, und die Seite baut den 12-stelligen Hex-Code (mit Kopierknopf). Die 16 Symbolbilder liegen in `static/glyphs/`. Sie sind Spielgrafik von No Man's Sky (© Hello Games), hier als nichtkommerzielles Fan-Werkzeug verwendet und nicht von der MIT-Lizenz abgedeckt (siehe `static/glyphs/NOTICE.md`). Du kannst sie auch aus eigenen Screenshots neu erzeugen: `python3 make_glyph_icons.py streifen1.png=<Code> streifen2.png=<Code> ...` (Glyphenstreifen mit bekanntem 12-stelligen Code, zusammen mit allen 16 Zeichen; braucht `pip install pillow`).
 - In der Galaxie-Ansicht steht oben ein gelber Hinweis mit Hub, Glyphen und Entdecker, wenn es dort einen Hub gibt.
 - Die Daten liegen in der Tabelle `hotg_hub` und zusätzlich als Kopie in `hotg_hubs.csv` (wird beim Aktualisieren neu geschrieben). Ist die Tabelle beim Start leer, wird sie aus der CSV gefüllt. Hubs in Galaxien, die es in deiner Datenbank nicht gibt, werden übersprungen.
 
