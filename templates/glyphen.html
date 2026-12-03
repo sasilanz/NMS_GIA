@@ -64,8 +64,8 @@
   <div id="meldung"></div>
   <p class="muted">{{ _('Der Code hat 12 Zeichen (0–9, A–F). Jedes Symbol ist genau ein Zeichen. Eintragen kannst du ihn bei einer Raumstation oder einem Portal auf der Galaxienseite.') }}</p>
 </main>
-{% include '_js.html' %}
 <script>
+{% include '_js.html' %}
 const SYMBOLE = {{ 'true' if symbole else 'false' }};
 const NAMEN = ['Sunset','Bird','Face','Diplo','Eclipse','Balloon','Boat','Bug','Dragonfly','Galaxy','Voxel','Fish','Tent','Rocket','Tree','Atlas'];
 const HEX = '0123456789ABCDEF';
