@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ _('Glyphen-Übersetzer') }}</title>
+<style>
+  :root { --bg: #1c1d22; --panel: #26272e; --panel2: #2f3039; --text: #f2f2f2; --muted: #9a9ca6; --line: #3a3b44;
+          --besucht: {{ farben.besucht }}; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  a { color: inherit; }
+  .leiste { display: flex; gap: 14px; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .leiste a { text-decoration: none; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+  .leiste a:hover { border-color: var(--text); }
+  main { max-width: 820px; margin: 0 auto; padding: 24px; }
+  h1 { margin: 6px 0 8px; font-size: 26px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  #code { width: 100%; font: 600 30px ui-monospace, Menlo, monospace; letter-spacing: 3px; text-transform: uppercase;
+          padding: 12px 16px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel); color: var(--text); }
+  #code:focus { outline: none; border-color: var(--besucht); }
+  #code.falsch { border-color: #ff8a7a; }
+  #slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0; }
+  .slot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; min-height: 62px; }
+  .slot b { display: block; font: 700 22px ui-monospace, Menlo, monospace; }
+  .slot span { font-size: 13px; color: var(--muted); }
+  .slot .pos { font-size: 11px; display: block; color: var(--muted); opacity: .7; }
+  .slot.leer { opacity: .35; }
+  #tasten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+  .taste { font: inherit; cursor: pointer; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line);
+           background: var(--panel); color: var(--text); text-align: center; }
+  .taste:hover { border-color: var(--text); }
+  .taste b { display: block; font: 700 24px ui-monospace, Menlo, monospace; }
+  .taste span { font-size: 14px; color: var(--muted); }
+  .knopf { font: inherit; cursor: pointer; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line);
+           background: var(--panel); color: var(--text); margin-right: 8px; }
+  .knopf:hover { border-color: var(--text); }
+  #meldung { min-height: 24px; margin-top: 10px; color: #7be08a; }
+  @media (max-width: 560px) { #slots { grid-template-columns: repeat(4, 1fr); } #code { font-size: 22px; } }
+</style>
+</head>
+<body>
+<div class="leiste">
+  <a href="/">← {{ _('Raster') }}</a>
+  <a href="/hotg">🚀 {{ _('HotG-Hubs') }}</a>
+  {% include '_sprache.html' %}
+</div>
+<main>
+  <h1>{{ _('Glyphen-Übersetzer') }}</h1>
+  <p class="muted">{{ _('Tippe die Symbole der Reihe nach an, so wie sie im Spiel stehen, oder gib einen Code ein. Unten siehst du die Symbolnamen zur Kontrolle gegen das Spiel.') }}</p>
+  <input id="code" maxlength="20" placeholder="XXXXXXXXXXXX" autocomplete="off" spellcheck="false" inputmode="text">
+  <div id="slots"></div>
+  <div id="tasten"></div>
+  <p>
+    <button class="knopf" id="zurueck" type="button">⌫ {{ _('Letztes löschen') }}</button>
+    <button class="knopf" id="leeren" type="button">{{ _('Leeren') }}</button>
+    <button class="knopf" id="kopieren" type="button">{{ _('Code kopieren') }}</button>
+  </p>
+  <div id="meldung"></div>
+  <p class="muted">{{ _('Der Code hat 12 Zeichen (0–9, A–F). Jedes Symbol ist genau ein Zeichen. Eintragen kannst du ihn bei einer Raumstation oder einem Portal auf der Galaxienseite.') }}</p>
+</main>
+{% include '_js.html' %}
+<script>
+const NAMEN = ['Sunset','Bird','Face','Diplo','Eclipse','Balloon','Boat','Bug','Dragonfly','Galaxy','Voxel','Fish','Tent','Rocket','Tree','Atlas'];
+const HEX = '0123456789ABCDEF';
+const code = document.getElementById('code'), slots = document.getElementById('slots'), meldung = document.getElementById('meldung');
+
+function bereinigt() { return code.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 12); }
+function zeige() {
+  const roh = code.value.toUpperCase().replace(/[\s-]/g, '');
+  code.classList.toggle('falsch', /[^0-9A-F]/.test(roh) || roh.length > 12);
+  const c = bereinigt();
+  slots.innerHTML = Array.from({ length: 12 }, (_x, i) => {
+    const z = c[i];
+    return z ? `<div class="slot"><span class="pos">${i + 1}</span><b>${z}</b><span>${NAMEN[HEX.indexOf(z)]}</span></div>`
+             : `<div class="slot leer"><span class="pos">${i + 1}</span><b>·</b><span>&nbsp;</span></div>`;
+  }).join('');
+}
+document.getElementById('tasten').innerHTML = NAMEN.map((n, i) =>
+  `<button class="taste" type="button" data-z="${HEX[i]}"><b>${HEX[i]}</b><span>${n}</span></button>`).join('');
+document.getElementById('tasten').addEventListener('click', ev => {
+  const t = ev.target.closest('.taste'); if (!t) return;
+  const c = bereinigt(); if (c.length >= 12) return;
+  code.value = c + t.dataset.z; zeige();
+});
+code.addEventListener('input', () => { meldung.textContent = ''; zeige(); });
+document.getElementById('zurueck').onclick = () => { code.value = bereinigt().slice(0, -1); zeige(); };
+document.getElementById('leeren').onclick = () => { code.value = ''; meldung.textContent = ''; zeige(); };
+document.getElementById('kopieren').onclick = async () => {
+  const c = bereinigt();
+  if (c.length !== 12) { meldung.style.color = '#ff8a7a'; meldung.textContent = _('Es fehlen noch Zeichen: {n} von 12.', { n: c.length }); return; }
+  meldung.style.color = '#7be08a';
+  try { await navigator.clipboard.writeText(c); meldung.textContent = '✓ ' + _('kopiert'); }
+  catch (_e) { code.select(); meldung.textContent = _('Zum Kopieren Strg+C drücken:') + ' ' + c; }
+};
+zeige();
+</script>
+</body>
+</html>

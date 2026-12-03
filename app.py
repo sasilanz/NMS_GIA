@@ -680,6 +680,11 @@ EXPORT_ORDNER_MUSTER = re.compile(r'\d{4}-\d{2}-\d{2}_\d{6}(-\d+)?')
 EXPORT_DATEIEN = {'nms.db', 'nms.json', 'galaxien.csv', 'systeme.csv', 'eintraege.csv', 'allianzen.csv'}
 
 
+@app.route('/glyphen')
+def glyphen_seite():
+    return render_template('glyphen.html', farben=FARBEN)
+
+
 @app.route('/export')
 def export_seite():
     return render_template('export.html', exporte=liste_exporte(EXPORT_DIR), farben=FARBEN)
