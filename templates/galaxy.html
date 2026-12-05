@@ -284,7 +284,7 @@ $('baum').addEventListener('click', async ev => {
       if (!user) return;
       try { localStorage.setItem('wikiUser', user); } catch (_x) {}
     }
-    const zeile = `|-\n| <nowiki>${s2.name}</nowiki> || [[${galaxy.name}]] (${NR}) || <nowiki>${user}</nowiki> || ${'{' + '{Gl|' + e.glyphen + '}' + '}'}`;
+    const zeile = `| <nowiki>${s2.name}</nowiki> || [[${galaxy.name}]] (${NR}) || <nowiki>${user}</nowiki> || ${'{' + '{Gl|' + e.glyphen + '}' + '}'}\n|-\n`;
     try { await navigator.clipboard.writeText(zeile); zeigeStatus('✓ ' + _('Wiki-Zeile kopiert.'), 'ok'); }
     catch (_x) { prompt(_('Zum Kopieren Strg+C drücken:'), zeile); }
     return;
